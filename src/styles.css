@@ -4918,3 +4918,10 @@ label {
   background: #e34f58;
   transform: rotate(135deg);
 }
+
+.wallpaper-p1 {
+  background-image: url("./assets/wallpapers/p1.webp");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
