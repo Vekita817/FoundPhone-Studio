@@ -4920,7 +4920,7 @@ label {
 }
 
 .wallpaper-p1 {
-  background-image: url("/wallpapers/p1.webp");
+  background-image: url("./assets/wallpapers/p1.webp");
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
