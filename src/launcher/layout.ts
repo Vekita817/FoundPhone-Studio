@@ -88,6 +88,23 @@ export function validateLayout(raw: unknown, input: Work) {
   layout.apps.push(
     ...w.apps.filter((a) => !layout.apps.some((b) => b.id === a.id)),
   );
+  // The story definition is authoritative for apps explicitly marked uninstalled.
+  // Reconcile older browser-saved layouts so removed apps cannot reappear.
+  const authoredApps = new Map(w.apps.map((a) => [a.id, a]));
+  for (const app of layout.apps) {
+    const authored = authoredApps.get(app.id);
+    if (authored && !authored.installed) {
+      app.installed = false;
+      app.visible = false;
+      app.dock = false;
+      app.folder = "";
+      delete layout.positions[app.id];
+    }
+  }
+  layout.order = layout.order.filter((id) => {
+    const authored = authoredApps.get(id);
+    return !authored || authored.installed;
+  });
   const store = layout.apps.find((a) => a.id === "appstore");
   if (store) {
     store.installed = true;
